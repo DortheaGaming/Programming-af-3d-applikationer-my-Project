@@ -28,7 +28,7 @@ public class Swinging : MonoBehaviour
 
     private void Start()
     {
-        Web = GetComponent<LineRenderer>();
+        Web = null;
         controller = GetComponent<ThirdPersonController>();
         characterController = GetComponent<CharacterController>();
     }
@@ -75,7 +75,7 @@ public class Swinging : MonoBehaviour
         }
     }
 
-    void EndSwing()
+    public void EndSwing()
     {
         if (currentAnchor != null)
         {
@@ -84,16 +84,19 @@ public class Swinging : MonoBehaviour
         }
         firstSwing = true;
         controller.IsSwinging = false;
+        Web = null;
     }
 
     void LateUpdate()
     {
         SwingMovement();
+        if (Web == null) { return; }
         if (currentAnchor == null)
         {
             Web.enabled = false;
             return;
         }
+        
 
         Web.enabled = true;
 
@@ -154,6 +157,10 @@ public class Swinging : MonoBehaviour
 
     void setAnchor()
     {
+        if (Web == null)
+        {
+            Web = GetComponent<LineRenderer>();
+        }
         //the anchor position is transform.forward, which checks the characters viewing direction. Then adds predifined numbers to it. 
         Vector3 anchorPosition = transform.position + transform.forward * anchorForwardDistance + Vector3.up * anchorHeight;
 
