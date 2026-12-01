@@ -11,7 +11,7 @@ public class Swinging : MonoBehaviour
     [SerializeField] private float anchorForwardDistance = 0f;
     [SerializeField] private float anchorHeight = 0f;
     private GameObject currentAnchor;
-    private LineRenderer Web;
+    public LineRenderer Web;
 
     //For swinging.
     private ThirdPersonController controller;
@@ -28,7 +28,7 @@ public class Swinging : MonoBehaviour
 
     private void Start()
     {
-        Web = null;
+        Web = GetComponent<LineRenderer>();
         controller = GetComponent<ThirdPersonController>();
         characterController = GetComponent<CharacterController>();
     }
@@ -38,6 +38,7 @@ public class Swinging : MonoBehaviour
         if (Mouse.current.rightButton.wasPressedThisFrame)
         {
             var g = GetComponent<ThirdPersonController>().Grounded;
+
             if (canSwing == false)
             {
                 Debug.Log("You cannot swing right now.");
@@ -84,20 +85,17 @@ public class Swinging : MonoBehaviour
         }
         firstSwing = true;
         controller.IsSwinging = false;
-        Web = null;
     }
 
     void LateUpdate()
     {
         SwingMovement();
-        if (Web == null) { return; }
         if (currentAnchor == null)
         {
             Web.enabled = false;
             return;
         }
         
-
         Web.enabled = true;
 
         Web.SetPosition(0, transform.position + Vector3.up * 1.6f);

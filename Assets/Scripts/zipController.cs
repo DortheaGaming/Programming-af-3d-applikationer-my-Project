@@ -5,7 +5,7 @@ using static TMPro.TMP_Compatibility;
 
 public class zipController : MonoBehaviour
 {
-    private LineRenderer Web;
+    public LineRenderer Web;
     public LayerMask zipAnchor;
     Vector3 offset = new Vector3(0, 1, 0);
     private Vector3 anchorPosition;
@@ -20,9 +20,8 @@ public class zipController : MonoBehaviour
     void Start()
     {
         swing = GetComponent<Swinging>();
-        Web = GetComponent<LineRenderer>();
+        Web = GetComponentInChildren<LineRenderer>();
         Web.enabled = false;
-        Web = null;
     }
 
     void Update()
