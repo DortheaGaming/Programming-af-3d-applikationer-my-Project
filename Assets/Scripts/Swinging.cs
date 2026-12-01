@@ -159,15 +159,19 @@ public class Swinging : MonoBehaviour
         {
             Web = GetComponent<LineRenderer>();
         }
-        //the anchor position is transform.forward, which checks the characters viewing direction. Then adds predifined numbers to it. 
+
+        // Calculates anchor position
         Vector3 anchorPosition = transform.position + transform.forward * anchorForwardDistance + Vector3.up * anchorHeight;
+
+        // Clamp anchor height to a maximum of 82
+        anchorPosition.y = Mathf.Min(anchorPosition.y, 82f);
 
         if (currentAnchor != null)
         {
             Destroy(currentAnchor);
         }
 
-        //spawns anchor.
+        // Spawns anchor
         currentAnchor = Instantiate(swinganchorPrefab, anchorPosition, Quaternion.identity);
 
         if (firstSwing == true)
@@ -176,7 +180,7 @@ public class Swinging : MonoBehaviour
             firstSwing = false;
         }
 
-        //Swinging!
+        // Swinging!
         ropeLength = Vector3.Distance(transform.position + Vector3.up * 1.6f, currentAnchor.transform.position);
 
         Vector3 directionFromAnchor =

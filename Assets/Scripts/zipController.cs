@@ -20,7 +20,7 @@ public class zipController : MonoBehaviour
     void Start()
     {
         swing = GetComponent<Swinging>();
-        Web = GetComponentInChildren<LineRenderer>();
+       
         Web.enabled = false;
     }
 
@@ -44,10 +44,7 @@ public class zipController : MonoBehaviour
 
                     zipActive.zipping = true;
 
-                    if (Web == null)
-                    {
-                        Web = GetComponent<LineRenderer>();
-                    }
+                 
                     
                 }
             }
