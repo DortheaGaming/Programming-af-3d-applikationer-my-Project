@@ -32,7 +32,7 @@ public class playerHealth : MonoBehaviour
         Health += healthChange;
         Health = Mathf.Clamp(Health, 0, MaxHealth);
 
-       healthBar.SetStress(Health);
+       healthBar.SetPlayerHealth(Health);
 
     }
 }

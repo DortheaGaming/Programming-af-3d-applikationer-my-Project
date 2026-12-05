@@ -13,7 +13,7 @@ public class HealthBarUI : MonoBehaviour
         MaxHealth = maxHealth;
     }
 
-    public void SetStress(float health)
+    public void SetPlayerHealth(float health)
     {
         Health = health;
         float newWidth = (Health / MaxHealth) * Width;
