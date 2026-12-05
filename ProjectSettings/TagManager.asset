@@ -8,11 +8,14 @@ TagManager:
   - NoSwing
   - zipZone
   - zipAnchor
+  - levelOne
+  - levelTwo
+  - levelThree
   layers:
   - Default
   - TransparentFX
   - Ignore Raycast
-  - 
+  - CCPlayer
   - Water
   - UI
   - zipAnchor

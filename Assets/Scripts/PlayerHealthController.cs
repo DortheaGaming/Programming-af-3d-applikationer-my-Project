@@ -1,3 +1,4 @@
+using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.SceneManagement;
 using UnityEngine.UI;
@@ -23,6 +24,25 @@ public class PlayerHealthController : MonoBehaviour
         player = GameObject.FindGameObjectWithTag("Player");
         PH = player.GetComponent<playerHealth>();
         PH.SetHealth(100);
+
+        GameObject[] enemiesOne = GameObject.FindGameObjectsWithTag("levelOne");
+        GameObject[] enemiesTwo = GameObject.FindGameObjectsWithTag("levelTwo");
+        GameObject[] enemiesThree = GameObject.FindGameObjectsWithTag("levelThree");
+
+        foreach (GameObject enemy in enemiesOne)
+        {
+            Destroy(enemy);
+        }
+
+        foreach (GameObject enemy in enemiesTwo)
+        {
+            Destroy(enemy);
+        }
+
+        foreach (GameObject enemy in enemiesThree)
+        {
+            Destroy(enemy);
+        }
 
         if (deathScreen.activeSelf == true)
         {
