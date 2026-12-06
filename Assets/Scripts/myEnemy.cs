@@ -27,19 +27,19 @@ public class myEnemy : MonoBehaviour
         {
             sphereRadius = 9;
             walkSpeed = 2f;
-            attackSeconds = 10;
+            attackSeconds = 3;
         }
         else if (gameObject.tag == "levelTwo")
         {
             sphereRadius = 12;
             walkSpeed = 3f;
-            attackSeconds = 6;
+            attackSeconds = 2;
         }
         else if (gameObject.tag == "levelThree")
         {
             sphereRadius = 15;
             walkSpeed = 4f;
-            attackSeconds = 2;
+            attackSeconds = 1;
         }
 
         player = GameObject.FindGameObjectWithTag("Player");
@@ -85,10 +85,6 @@ public class myEnemy : MonoBehaviour
                 StartCoroutine(EnemyAttack());
             }
 
-            if (enemyHealth.EHealth == 0)
-            {
-                Destroy(gameObject);
-            }
         }
     }
 
