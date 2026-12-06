@@ -35,4 +35,20 @@ public class playerHealth : MonoBehaviour
        healthBar.SetPlayerHealth(Health);
 
     }
+
+    void OnTriggerEnter(Collider collision)
+    {
+        if (collision.gameObject.tag == "attackOne")
+        {
+            SetHealth(-5);
+        }
+        else if (collision.gameObject.tag == "attackTwo")
+        {
+            SetHealth(-10);
+        }
+        else if (collision.gameObject.tag == "attackThree")
+        {
+            SetHealth(-15);
+        }
+    }
 }

@@ -11,6 +11,9 @@ TagManager:
   - levelOne
   - levelTwo
   - levelThree
+  - attackOne
+  - attackTwo
+  - attackThree
   layers:
   - Default
   - TransparentFX
