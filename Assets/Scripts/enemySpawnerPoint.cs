@@ -13,6 +13,9 @@ public class enemySpawnerPoint : myEnemy
     bool isFighting = false;
     bool finished = false;
 
+    private GameObject player;
+    private playerHealth PH;
+
     [SerializeField]
     List<myEnemy> myEnemies = new List<myEnemy>();
 
@@ -42,6 +45,10 @@ public class enemySpawnerPoint : myEnemy
                 spawnPlatform.GetComponent<Renderer>().material = finishedM;
                 finished = true;
                 isFighting = false;
+
+                player = GameObject.FindGameObjectWithTag("Player");
+                PH = player.GetComponent<playerHealth>();
+                PH.SetHealth(100);
             }
         }
     }
